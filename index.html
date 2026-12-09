@@ -195,7 +195,7 @@
             <input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="12" pattern="[0-9]{5}(-[0-9]{4})?" required>
           </div>
           <fieldset class="field">
-            <legend>I'm most interested in:</legend>
+            <legend>I'm most interested in:<span class="required" aria-hidden="true">*</span></legend>
             <label class="option"><input type="checkbox" name="interest" value="lending"><span>Lending</span></label>
             <label class="option"><input type="checkbox" name="interest" value="renting"><span>Renting</span></label>
             <label class="option"><input type="checkbox" name="interest" value="both"><span>Both</span></label>
@@ -229,15 +229,15 @@
   <footer class="site-footer">
     <ul class="social">
       <li>
-        <a href="https://www.tiktok.com/@cocloset_co" aria-label="TikTok">
+        <a href="https://www.tiktok.com/@cocloset_co" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
           <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
             <circle cx="20" cy="20" r="20" fill="#000"></circle>
             <image href="socialNetwork1.png" xlink:href="socialNetwork1.png" x="9" y="9" width="22" height="22" preserveAspectRatio="xMidYMid meet"></image>
           </svg>
         </a>
       </li>
-      <li><a href="https://www.instagram.com/cocloset_co/" aria-label="Instagram"><img src="socialNetwork2.svg" alt=""></a></li>
-      <!-- <li><a href="#" aria-label="Facebook"><img src="socialNetwork3.svg" alt=""></a></li> -->
+      <li><a href="https://www.instagram.com/cocloset_co/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="socialNetwork2.svg" alt=""></a></li>
+      <!-- <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="socialNetwork3.svg" alt=""></a></li> -->
     </ul>
     <small>© 2026 CoCloset. All rights reserved.</small>
   </footer>
@@ -338,6 +338,19 @@
           return input.value;
         });
       };
+
+      var interestBoxes = form.querySelectorAll('input[name=interest]');
+      var syncInterestRequired = function () {
+        var none = collectInterests().length === 0;
+        Array.prototype.forEach.call(interestBoxes, function (box) {
+          box.required = none;
+          box.setCustomValidity(none ? 'Please select at least one option.' : '');
+        });
+      };
+      Array.prototype.forEach.call(interestBoxes, function (box) {
+        box.addEventListener('change', syncInterestRequired);
+      });
+      syncInterestRequired();
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
