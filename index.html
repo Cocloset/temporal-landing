@@ -1,14 +1,402 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://app.cocloset.co">
-  <script type="text/javascript">
-    window.location.href = "https://app.cocloset.co";
-  </script>
-  <title>Redirecting...</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoCloset — Your Neighborhood Walk-In Closet</title>
+  <meta name="description" content="Rent and lend stylish outfits cared for by your local dry cleaner. Join the waitlist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #d9737d;
+      --pink-soft: #e58a95;
+      --ink: #1e1e1e;
+      --cream: #fbf3e8;
+      --green: #2f4f4a;
+      --gray: #e3e5ea;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { font-family: var(--sans); color: var(--ink); background: #fff; line-height: 1.5; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .site-header { display: flex; justify-content: center; padding: 24px 16px; background: #fff; }
+    .site-header img { height: 80px; width: auto; }
+
+    .hero {
+      position: relative; min-height: 70vh; display: flex; align-items: center;
+      background: url('hero.png') center / cover no-repeat; color: var(--cream);
+    }
+    .hero::before { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 100%), rgba(0,0,0,.4); }
+    .hero__content { position: relative; margin-left: auto; width: min(560px, 100%); padding: 48px 5vw 48px 24px; }
+    .eyebrow { color: var(--pink); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 12px; }
+    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; }
+    .hero p { font-size: 1.25rem; margin: 20px 0 32px; max-width: 26ch; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 16px; border: 0; cursor: pointer;
+      background: var(--pink); color: var(--ink); font: 500 1rem var(--sans);
+      text-transform: uppercase; text-decoration: none; padding: 16px 32px; border-radius: 999px;
+      transition: background .2s;
+    }
+    .btn:hover { background: var(--pink-soft); }
+    .btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+    .how { padding: 80px 24px; text-align: center; }
+    .how h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 48px; }
+    .steps { display: grid; gap: 48px; max-width: 1080px; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); list-style: none; }
+    .step img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; margin-bottom: 20px; }
+    .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .step p { max-width: 28ch; margin: 0 auto; color: #444; }
+
+    .waitlist { background: var(--ink); color: var(--cream); padding: 80px 24px; }
+    .waitlist__inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+    }
+    .waitlist h2 { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+    .waitlist__lead { font-size: 1.3rem; }
+    .form { background: #fff; color: var(--ink); border-radius: 12px; padding: 24px; display: grid; gap: 18px; scroll-margin-top: 24px; }
+    .field label, .field legend { display: block; font-size: .85rem; margin-bottom: 6px; color: #1f3a5f; }
+    .field input[type=text], .field input[type=email] {
+      width: 100%; padding: 12px; border: 1px solid #8a9aa8; border-radius: 8px; font: inherit;
+    }
+    .field input:focus-visible { outline: 3px solid var(--pink); outline-offset: 1px; }
+    .required { color: var(--pink); font-weight: 700; margin-left: 2px; }
+    .field input:required { border-color: #1f3a5f; }
+    .field input:required:user-invalid { border-color: #b4323c; background: #fdf4f5; }
+    fieldset.field { border: 0; display: grid; gap: 10px; }
+    .field label.option {
+      display: flex; align-items: center; gap: 12px; background: var(--gray);
+      padding: 24px 14px; border-radius: 4px; cursor: pointer; margin: 0;
+      transition: background .15s ease;
+    }
+    .option input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--ink); }
+    .option span { display: block; line-height: 1.2; }
+    .field label.option:has(input:checked) { background: var(--pink); }
+    .field label.option:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; font-size: .78rem; color: #1f3a5f; cursor: pointer; }
+    .consent input { width: 16px; height: 16px; flex: none; margin: 2px 0 0; accent-color: var(--ink); }
+    .consent a { text-decoration: underline; }
+    .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form .btn { justify-content: center; width: 100%; text-transform: none; }
+    .form .btn[disabled] { opacity: .6; cursor: progress; }
+    .form__note { font-size: .7rem; text-align: center; color: #666; }
+    .form__status { text-align: center; font-weight: 500; font-size: .85rem; min-height: 1.2em; }
+    .form__status[data-state=error] { color: #b4323c; }
+    .spinner {
+      width: 16px; height: 16px; border-radius: 50%; flex: none;
+      border: 2px solid rgba(30,30,30,.25); border-top-color: var(--ink);
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+    .confirmation { background: #fff; color: var(--ink); border-radius: 12px; padding: 32px 24px; text-align: center; }
+    .confirmation h3 { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 8px; }
+    .confirmation p { color: #444; }
+
+    .modal { border: 0; border-radius: 16px; padding: 0; margin: auto; max-width: min(420px, calc(100vw - 32px)); color: var(--ink); }
+    .modal::backdrop { background: rgba(0,0,0,.6); }
+    .modal__inner { padding: 32px 28px; text-align: center; display: grid; gap: 12px; }
+    .modal h2 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.15; }
+    .modal p { color: #444; }
+    .modal .btn { justify-content: center; text-transform: none; margin-top: 8px; }
+    .modal--privacy { max-width: min(560px, calc(100vw - 32px)); }
+    .modal--privacy .modal__inner { text-align: left; max-height: 80vh; overflow-y: auto; }
+    .modal--privacy .modal__body { color: #444; }
+
+    .site-footer { background: var(--cream); padding: 40px 24px; text-align: center; }
+    .social { display: flex; justify-content: center; align-items: center; gap: 20px; list-style: none; margin-bottom: 16px; }
+    .social a { display: block; }
+    .social img, .social svg { height: 40px; width: auto; display: block; }
+    .site-footer small { color: #555; }
+
+    @media (min-width: 768px) {
+      .hero__content { padding-right: 8vw; }
+      .waitlist__inner { grid-template-columns: 1fr 1fr; gap: 64px; }
+    }
+    @media (max-width: 767px) {
+      .hero { min-height: 80vh; align-items: flex-end; }
+      .hero::before { background: linear-gradient(0deg, rgba(0,0,0,.7) 30%, rgba(0,0,0,.15) 80%), rgba(0,0,0,.35); }
+      .hero__content { margin: 0; padding: 32px 24px; }
+      .site-footer { padding-bottom: 96px; }
+    }
+  </style>
 </head>
 <body>
-  <p>If you are not redirected <a href="https://app.cocloset.co">click here</a>.</p>
+
+  <header class="site-header">
+    <a href="/" aria-label="CoCloset home"><img src="logo.jpg" alt="CoCloset"></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Coming soon</p>
+        <h1>Your Neighborhood Walk-In Closet</h1>
+        <p>Rent and lend stylish outfits cared for by your local dry cleaner.</p>
+        <a class="btn" href="#waitlist-form">Join waitlist <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="how" id="how-it-works">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li class="step">
+          <img src="howItWorks1.jpg" alt="Woman browsing outfits on her phone">
+          <h3>1. List or Borrow</h3>
+          <p>Share pieces from your closet or rent a standout look down the block.</p>
+        </li>
+        <li class="step">
+          <img src="howItWorks2.jpg" alt="Outfit prepared at the dry cleaner">
+          <h3>2. Hassle-Free Handoff</h3>
+          <p>Drop off and pick up through partner dry cleaners for fresh, pressed care.</p>
+        </li>
+        <li class="step">
+          <img src="howItWorks3.jpg" alt="Woman wearing a black dress">
+          <h3>3. Wear &amp; Return</h3>
+          <p>Enjoy the look, then return it to the cleaner— no laundry stress required.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="waitlist" id="waitlist">
+      <div class="waitlist__inner">
+        <div class="waitlist__copy">
+          <h2>Be the first on your block.</h2>
+          <p class="waitlist__lead">Early access to local lending and renting—cleaned and picked up at your dry cleaner</p>
+        </div>
+
+        <form
+          class="form"
+          id="waitlist-form"
+          action="#"
+          method="post"
+          data-endpoint="https://cocloset-production.up.railway.app/api/email-signup"
+        >
+          <div class="field">
+            <label for="name">Name<span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address<span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="zip">Zip Code<span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="12" pattern="[0-9]{5}(-[0-9]{4})?" required>
+          </div>
+          <fieldset class="field">
+            <legend>I'm most interested in:</legend>
+            <label class="option"><input type="checkbox" name="interest" value="lending"><span>Lending</span></label>
+            <label class="option"><input type="checkbox" name="interest" value="renting"><span>Renting</span></label>
+            <label class="option"><input type="checkbox" name="interest" value="both"><span>Both</span></label>
+          </fieldset>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>
+              I agree to receive emails and launch updates from CoCloset. You can unsubscribe at
+              any time. <a href="#privacy-modal" data-open-privacy>Privacy Policy</a>.
+            </span>
+          </label>
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn" type="submit" data-label="Join Waitlist">Join Waitlist</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="confirmation" id="waitlist-confirmation" hidden>
+          <h3>You're on the list.</h3>
+          <p>We'll email you as soon as CoCloset opens in your area.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="social">
+      <li>
+        <a href="https://www.tiktok.com/@cocloset_co" aria-label="TikTok">
+          <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="20" fill="#000"></circle>
+            <image href="socialNetwork1.png" xlink:href="socialNetwork1.png" x="9" y="9" width="22" height="22" preserveAspectRatio="xMidYMid meet"></image>
+          </svg>
+        </a>
+      </li>
+      <li><a href="https://www.instagram.com/cocloset_co/" aria-label="Instagram"><img src="socialNetwork2.svg" alt=""></a></li>
+      <!-- <li><a href="#" aria-label="Facebook"><img src="socialNetwork3.svg" alt=""></a></li> -->
+    </ul>
+    <small>© 2026 CoCloset. All rights reserved.</small>
+  </footer>
+
+  <dialog class="modal" id="waitlist-modal" aria-labelledby="waitlist-modal-title">
+    <div class="modal__inner">
+      <h2 id="waitlist-modal-title">Thank you!</h2>
+      <p>Your request is in. We'll email you as soon as CoCloset opens in your area.</p>
+      <button class="btn" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--privacy" id="privacy-modal" aria-labelledby="privacy-modal-title">
+    <div class="modal__inner">
+      <h2 id="privacy-modal-title">Privacy Policy</h2>
+      <div class="modal__body">
+        <p>Privacy policy text coming soon.</p>
+      </div>
+      <button class="btn" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WAITLIST_ENDPOINT = '';
+
+      var REQUEST_TIMEOUT_MS = 15000;
+
+      var form = document.getElementById('waitlist-form');
+      var confirmation = document.getElementById('waitlist-confirmation');
+      var modal = document.getElementById('waitlist-modal');
+      var status = form.querySelector('.form__status');
+      var submitButton = form.querySelector('button[type=submit]');
+      var endpoint = form.getAttribute('data-endpoint') || WAITLIST_ENDPOINT;
+      var pending = false;
+
+      var setStatus = function (message, state) {
+        status.textContent = message || '';
+        if (state) {
+          status.setAttribute('data-state', state);
+        } else {
+          status.removeAttribute('data-state');
+        }
+      };
+
+      var setPending = function (isPending) {
+        pending = isPending;
+        submitButton.disabled = isPending;
+        form.setAttribute('aria-busy', isPending ? 'true' : 'false');
+        submitButton.innerHTML = '';
+        if (isPending) {
+          var spinner = document.createElement('span');
+          spinner.className = 'spinner';
+          submitButton.appendChild(spinner);
+          submitButton.appendChild(document.createTextNode('Sending…'));
+        } else {
+          submitButton.textContent = submitButton.getAttribute('data-label');
+        }
+      };
+
+      var showSuccess = function () {
+        form.hidden = true;
+        confirmation.hidden = false;
+
+        if (modal && typeof modal.showModal === 'function') {
+          modal.showModal();
+        }
+      };
+
+      Array.prototype.forEach.call(document.querySelectorAll('dialog.modal'), function (dialog) {
+        var closeButton = dialog.querySelector('[data-close-modal]');
+        if (closeButton) {
+          closeButton.addEventListener('click', function () {
+            dialog.close();
+          });
+        }
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) {
+            dialog.close();
+          }
+        });
+      });
+
+      var privacyModal = document.getElementById('privacy-modal');
+      var privacyLink = document.querySelector('[data-open-privacy]');
+      if (privacyLink && privacyModal && typeof privacyModal.showModal === 'function') {
+        privacyLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          privacyModal.showModal();
+        });
+      }
+
+      var collectInterests = function () {
+        var checked = form.querySelectorAll('input[name=interest]:checked');
+        return Array.prototype.map.call(checked, function (input) {
+          return input.value;
+        });
+      };
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (pending) {
+          return;
+        }
+
+        if (!endpoint) {
+          console.error('Waitlist endpoint is not configured. Set data-endpoint on #waitlist-form');
+          setStatus('This form is not available right now. Please try again later.', 'error');
+          return;
+        }
+
+        var body = {
+          name: form.elements.name.value.trim(),
+          email: form.elements.email.value.trim(),
+          zipCode: form.elements.zip.value.trim(),
+          interests: collectInterests(),
+          consent: form.elements.consent.checked,
+          website: form.elements.website.value,
+        };
+
+        setPending(true);
+        setStatus('');
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          credentials: 'omit',
+          signal:
+            typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+              ? AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+              : undefined,
+        })
+          .then(function (response) {
+            if (response.ok) {
+              showSuccess();
+              return;
+            }
+            if (response.status === 429) {
+              throw new Error('Too many signups from this network. Please try again later.');
+            }
+            throw new Error('We could not sign you up. Please check your details and try again.');
+          })
+          .catch(function (error) {
+            setPending(false);
+            setStatus(
+              error && error.message && error.name !== 'TimeoutError' && error.name !== 'TypeError'
+                ? error.message
+                : 'We could not reach the server. Please try again in a moment.',
+              'error'
+            );
+          });
+      });
+
+      setPending(false);
+    })();
+  </script>
 </body>
 </html>
